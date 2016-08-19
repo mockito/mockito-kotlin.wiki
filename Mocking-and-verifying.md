@@ -1,4 +1,4 @@
-This page provides some examples on how to mock classes with Mockito-Kotlin.
+This page provides some examples on how to mock classes and verify them with Mockito-Kotlin.
 
 ## Creating mocks
 
