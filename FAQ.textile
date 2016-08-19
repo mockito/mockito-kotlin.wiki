@@ -1,0 +1,24 @@
+h2. General FAQs
+
+* "Will this library help mocking closed (non-open) classes?":#closed
+* "Will this library help overcoming NullPointerExceptions?":#npe
+* "I get an error 'Could not create an instance of class'. What should I do?":#instancecreator
+* "Will this library support Mockito `1.x`?:#mockito1
+* "When will this library reach `1.0.0`?":#1.0.0
+
+***
+
+h3=. General
+
+h4. <a name="closed">Q:</a> Will this library help mocking closed (non-open) classes?
+
+*A:* Mockito-Kotlin does not really add any extra __functionality__ to Mockito. As such, you will still get exceptions when trying to mock closed classes. If possible, try to use interfaces instead. 
+
+h4. <a name="npe">Q:</a> Will this library help overcoming NullPointerExceptions with `Mockito.any()`?
+
+*A:* Passing `Mockito.any()` to a non-nullable parameter in Kotlin fails with a NullPointerException. Mockito-Kotlin tries to overcome this. See [[Null-safety]] for more info.
+
+h4. <a name="instancecreator">Q:</a> I get an error 'Could not create an instance of class'. What should I do?
+
+*A:* Register an instance creator, as described in [[Null-safety|Null-safety#consequences]].
+
