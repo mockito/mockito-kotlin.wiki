@@ -1,3 +1,3 @@
 ## [[Home]]
-### Working with Mockito
+### Working with Mockito-Kotlin
  - [[Mocking and verifying ]]
