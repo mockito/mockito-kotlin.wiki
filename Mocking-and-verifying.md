@@ -71,12 +71,14 @@ verify(myClass).setItems(argThat{ size == 2 })
 
 ### Argument Captors
 
-Argument Captors can be used to capture argument values for further assertions.
+Argument Captors can be used to capture argument values for further assertions, just like in Mockito.
 For example:
 
 ```kotlin
-verify(myClass).setItems(capture { items ->
-  assertEquals(2, items.size)
-  assertEquals("test", items[0])
-})
+argumentCaptor<String>().apply {
+  verify(myClass).setItems(capture())
+
+  assertEquals(2, allValues.size)
+  assertEquals("test", allValues[0])
+}
 ```
