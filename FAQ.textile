@@ -13,7 +13,7 @@ h3=. General
 h4. <a name="closed">Q:</a> Will this library help mocking closed (non-open) classes?
 
 *A:* Mockito-Kotlin does not really add any extra __functionality__ to Mockito. As such, you will still get exceptions when trying to mock closed classes. If possible, try to use interfaces instead. 
-Mockito provides an *incubating*, opt-in feature to enable mocking closed classes. See [Mock the unmockable](https://github.com/mockito/mockito/wiki/What's-new-in-Mockito-2#unmockable) for more details.
+Mockito provides an *incubating*, opt-in feature to enable mocking closed classes. See "Mock the unmockable":https://github.com/mockito/mockito/wiki/What's-new-in-Mockito-2#unmockable for more details.
 
 h4. <a name="npe">Q:</a> Will this library help overcoming NullPointerExceptions with Mockito.any()?
 
