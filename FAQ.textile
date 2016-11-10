@@ -25,7 +25,7 @@ h4. <a name="instancecreator">Q:</a> I get an error 'Could not create an instanc
 
 h4. <a name="mockito1">Q:</a> Will this library support Mockito 1.x?
 
-*A:* No. In its current state, while pretty stable, Mockito-Kotlin is still **in an experimental state**. Mockito's 2.x release is nearing, so a choice has been made to write this library around the 2.x-beta versions.
+*A:* No. In its current state, while pretty stable, Mockito-Kotlin is still **in an experimental state**. Since Mockito has released a 2.x version, this library will focus on these.
 
 h4. <a name="1.0.0">Q:</a> When will this library reach 1.0.0?
 
