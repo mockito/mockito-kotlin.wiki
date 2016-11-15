@@ -64,7 +64,6 @@ For generic arrays, use `anyArray()`.
 Using higher-order functions, you can write very clear expectations about expected values.
 For example:
 
-**Kotlin**:
 ```kotlin
 verify(myClass).setItems(argThat{ size == 2 })
 ```
