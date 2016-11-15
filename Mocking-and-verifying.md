@@ -82,3 +82,17 @@ argumentCaptor<String>().apply {
   assertEquals("test", allValues[0])
 }
 ```
+
+### InOrder
+
+In Mockito-Kotlin, `inOrder` can take in a lambda for easy verification:
+
+```kotlin
+val a = ...
+val b = ...
+
+inOrder(a,b) {
+  verify(a).doSomething()
+  verify(b).doSomething()
+}
+```
