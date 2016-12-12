@@ -58,6 +58,12 @@ Just as with `mock()`, you don't have to specify the type of `any` when you pass
 verify(myClass).doSomething(any())
 ```
 
+However, If you want to restrict `any` to a certain subclass, use:
+
+```kotlin
+verify(myClass).doSomething(any<MySubClass>())
+```
+
 For generic arrays, use `anyArray()`.
 
 ### Argument Matchers
@@ -66,8 +72,27 @@ Using higher-order functions, you can write very clear expectations about expect
 For example:
 
 ```kotlin
-verify(myClass).setItems(argThat{ size == 2 })
+verify(myClass).setItems(argThat { size == 2 } )
 ```
+
+If you prefer a more natural read, you can use:
+
+```kotlin
+verify(myClass).setItems(argForWhich { size == 2 } )
+```
+
+Both `argThat` and `argForWhich` take in a function `T.() -> Boolean`, where `T` is the type of the parameter.
+
+If you want to do more assertions on the received argument, you can use `check`:
+
+```kotlin
+verify(myClass).setItems(check { 
+  assertThat(it.size, is(2))
+  assertThat(it[0], is("test"))
+})
+
+`check` accepts a function `(T) -> Unit`, and thus does not report anything back to Mockito. 
+If you want your test to fail inside a `check` invocation, you should make sure the body throws an error (like `assertThat` or `assertEquals` would do).
 
 ### Argument Captors
 
@@ -79,7 +104,7 @@ argumentCaptor<String>().apply {
   verify(myClass).setItems(capture())
 
   assertEquals(2, allValues.size)
-  assertEquals("test", allValues[0])
+  assertEquals("test", firstValue)
 }
 ```
 
