@@ -90,6 +90,7 @@ verify(myClass).setItems(check {
   assertThat(it.size, is(2))
   assertThat(it[0], is("test"))
 })
+```
 
 `check` accepts a function `(T) -> Unit`, and thus does not report anything back to Mockito. 
 If you want your test to fail inside a `check` invocation, you should make sure the body throws an error (like `assertThat` or `assertEquals` would do).
