@@ -117,7 +117,7 @@ In Mockito-Kotlin, `inOrder` can take in a lambda for easy verification:
 val a = ...
 val b = ...
 
-inOrder(a,b) {
+inOrder(a,b).apply {
   verify(a).doSomething()
   verify(b).doSomething()
 }
