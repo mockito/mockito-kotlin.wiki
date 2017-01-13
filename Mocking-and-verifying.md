@@ -66,6 +66,23 @@ verify(myClass).doSomething(any<MySubClass>())
 
 For generic arrays, use `anyArray()`.
 
+### Properties
+
+You can also verify the setting of properties. For example:
+
+```kotlin
+interface Foo {
+  val bar : String
+}
+
+@Test
+fun test() {
+  val foo = mock<Foo>()
+  foo.bar = "test"
+  verify(foo).bar = "test"
+}
+```
+
 ### Argument Matchers
 
 Using higher-order functions, you can write very clear expectations about expected values.
