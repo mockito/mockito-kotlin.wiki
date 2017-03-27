@@ -21,7 +21,7 @@ h4. <a name="npe">Q:</a> Will this library help overcoming NullPointerExceptions
 
 h4. <a name="dependencyconflict">Q:</a> I get an error 'Resolved versions for app (1.1.x) and test app (1.0.x) differ'. What should I do?
 
-*A:* Mockito-Kotlin depends on version `1.0.x` of Kotlin's standard and reflect library. If you depend on `1.1.x`, you may get this error. To solve this, add the following snippet to your root's `build.gradle`:
+*A:* Mockito-Kotlin depends on version 1.0.x of Kotlin's standard and reflect library. If you depend on 1.1.x, you may get this error. To solve this, add the following snippet to your root's build.gradle, replacing $kotlinVersion with the version your project uses:
 
 ```groovy
 subprojects {
