@@ -2,9 +2,9 @@ h2. General FAQs
 
 * "Will this library help mocking closed (non-open) classes?":#closed
 * "Will this library help overcoming NullPointerExceptions?":#npe
+* "I get an error 'Resolved versions for app (1.1.x) and test app (1.0.x) differ'. What should I do?":#dependencyconflict
 * "I get an error 'Could not create an instance of class'. What should I do?":#instancecreator
 * "Will this library support Mockito 1.x?":#mockito1
-* "When will this library reach 1.0.0?":#1.0.0
 
 ***
 
@@ -18,6 +18,23 @@ Mockito provides an *incubating*, opt-in feature to enable mocking closed classe
 h4. <a name="npe">Q:</a> Will this library help overcoming NullPointerExceptions with Mockito.any()?
 
 *A:* Passing Mockito.any() to a non-nullable parameter in Kotlin fails with a NullPointerException. Mockito-Kotlin tries to overcome this. See [[Null-safety]] for more info.
+
+h4. <a name="dependencyconflict">Q:</a> I get an error 'Resolved versions for app (1.1.x) and test app (1.0.x) differ'. What should I do?
+
+*A:* Mockito-Kotlin depends on version `1.0.x` of Kotlin's standard and reflect library. If you depend on `1.1.x`, you may get this error. To solve this, add the following snippet to your root's `build.gradle`:
+
+```groovy
+subprojects {
+    configurations.all {
+        resolutionStrategy {
+            forcedModules = [
+              "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion",
+              "org.jetbrains.kotlin:kotlin-reflect:$kotlinVersion"
+             ]
+        }
+    }
+}
+```
 
 h4. <a name="instancecreator">Q:</a> I get an error 'Could not create an instance of class'. What should I do?
 
