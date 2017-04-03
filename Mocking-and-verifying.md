@@ -72,7 +72,7 @@ You can also verify the setting of properties. For example:
 
 ```kotlin
 interface Foo {
-  val bar : String
+  var bar : String
 }
 
 @Test
