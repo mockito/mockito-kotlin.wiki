@@ -119,7 +119,7 @@ For example:
 
 ```kotlin
 argumentCaptor<String>().apply {
-  verify(myClass).setItems(capture())
+  verify(myClass, times(2)).setItems(capture())
 
   assertEquals(2, allValues.size)
   assertEquals("test", firstValue)
