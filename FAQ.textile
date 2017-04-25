@@ -36,6 +36,13 @@ subprojects {
 }
 ```
 
+If you don't want to force dependencies like this, you can alternatively depend on the newer version of Kotlin-Reflect explicitly, which will make Mockito-Kotlin use that version as well:
+
+```
+testCompile 'com.nhaarman:mockito-kotlin:x.x.x`
+testCompile 'org.jetbrains.kotlin:kotlin-stdlib:1.1.1'
+```
+
 h4. <a name="instancecreator">Q:</a> I get an error 'Could not create an instance of class'. What should I do?
 
 *A:* Register an instance creator, as described in [[Null-safety|Null-safety#consequences]].
