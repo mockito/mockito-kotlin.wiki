@@ -1,7 +1,7 @@
 ## [[Home]]
 **Working with Mockito-Kotlin**
  - [[Mocking and verifying ]]
- - [[Null safety]]
+ - [[Parameter specified as non-null is null]]
  - [[Conflict with dependency]]
 
 ***
