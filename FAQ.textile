@@ -17,7 +17,7 @@ Mockito provides an *incubating*, opt-in feature to enable mocking closed classe
 
 h4. <a name="npe">Q:</a> Will this library help overcoming NullPointerExceptions with Mockito.any()?
 
-*A:* Passing Mockito.any() to a non-nullable parameter in Kotlin fails with a NullPointerException. Mockito-Kotlin tries to overcome this. See [[Null-safety]] for more info.
+*A:* Passing Mockito.any() to a non-nullable parameter in Kotlin fails with a NullPointerException. See [[Parameter specified as non-null is null]].
 
 h4. <a name="dependencyconflict">Q:</a> I get an error 'Resolved versions for app (1.1.x) and test app (1.0.x) differ'. What should I do?
 
