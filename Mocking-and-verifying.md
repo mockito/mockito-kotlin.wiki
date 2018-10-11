@@ -1,7 +1,7 @@
 This page provides some examples on how to mock classes and verify them with Mockito-Kotlin.  
 To find more information on how Mockito works, see the [official Mockito website](http://site.mockito.org/).
 
-Mockito-Kotlin provides a set of top-level functions that you can use instead of Mockito's static methods, such as `mock()`, `any()` and `eq()`. When importing these functions, be careful to import them from the `com.nhaarman.mockito_kotlin` package.
+Mockito-Kotlin provides a set of top-level functions that you can use instead of Mockito's static methods, such as `mock()`, `any()` and `eq()`. When importing these functions, be careful to import them from the `com.nhaarman.mockitokotlin2` package.
 
 ## Creating mocks
 
