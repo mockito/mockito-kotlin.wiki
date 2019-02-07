@@ -6,7 +6,7 @@ open class Foo {
 }
 
 @Test
-fun myTest() {
+fun someTest() {
   whenever(foo.bar(any())) // This fails, since null is passed to bar.
 }
 ```
