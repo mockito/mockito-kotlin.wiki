@@ -9,7 +9,7 @@ When calling `mock()`, you don't have to pass in the class instance anymore.
 If the type can be inferred, you can just write:
 
 ```kotlin
-val mock : SomeClass = mock()
+val mock : MyClass = mock()
 ```
 
 If the type cannot be inferred directly, use:
