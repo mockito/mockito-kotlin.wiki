@@ -15,13 +15,13 @@ val mock : SomeClass = mock()
 If the type cannot be inferred directly, use:
 
 ```kotlin
-val mock = mock<SomeClass>()
+val mock = mock<MyClass>()
 ```
 
 Passing a new mock as a parameter becomes:
 
 ```kotlin
-SomeClass.test(mock())
+myClass.test(mock())
 ```
 
 ## Stubbing
@@ -34,7 +34,7 @@ whenever(mock.stringValue()).thenReturn("test")
 Alternatively, you can pass a lambda expression to `mock()`. The lambda expression is of type `KStubbing<T>.() -> Unit`, where `T` is the type of the mocked class. `KStubbing<T>` provides a method `on` which takes a function `T.() -> R`, so you can directly call the method to mock:
 
 ```kotlin
-val mock = mock<SomeClass> {
+val mock = mock<MyClass> {
     on { stringValue() }.doReturn("test")
 }
 ```
@@ -42,7 +42,7 @@ val mock = mock<SomeClass> {
 `doReturn` is marked as an infix function, so you can use:
 
 ```kotlin
-val mock = mock<SomeClass> {
+val mock = mock<MyClass> {
     on { stringValue() } doReturn "test"
 }
 ```
@@ -51,19 +51,19 @@ val mock = mock<SomeClass> {
 Verifying behavior looks a lot like the original version:
 
 ```kotlin
-verify(SomeClass).doSomething("test")
+verify(myClass).doSomething("test")
 ```
 
 Just as with `mock()`, you don't have to specify the type of `any` when you pass it as a parameter:
 
 ```kotlin
-verify(SomeClass).doSomething(any())
+verify(myClass).doSomething(any())
 ```
 
 However, If you want to restrict `any` to a certain subclass, use:
 
 ```kotlin
-verify(SomeClass).doSomething(any<SomeSubClass>())
+verify(myClass).doSomething(any<MySubClass>())
 ```
 
 For generic arrays, use `anyArray()`.
@@ -91,13 +91,13 @@ Using higher-order functions, you can write very clear expectations about expect
 For example:
 
 ```kotlin
-verify(someClass).setItems(argThat { size == 2 } )
+verify(myClass).setItems(argThat { size == 2 } )
 ```
 
 If you prefer a more natural read, you can use:
 
 ```kotlin
-verify(someClass).setItems(argForWhich { size == 2 } )
+verify(myClass).setItems(argForWhich { size == 2 } )
 ```
 
 Both `argThat` and `argForWhich` take in a function `T.() -> Boolean`, where `T` is the type of the parameter.
@@ -105,7 +105,7 @@ Both `argThat` and `argForWhich` take in a function `T.() -> Boolean`, where `T`
 If you want to do more assertions on the received argument, you can use `check`:
 
 ```kotlin
-verify(someClass).setItems(check { 
+verify(myClass).setItems(check { 
   assertThat(it.size, is(2))
   assertThat(it[0], is("test"))
 })
@@ -121,7 +121,7 @@ For example:
 
 ```kotlin
 argumentCaptor<String>().apply {
-  verify(someClass, times(2)).setItems(capture())
+  verify(myClass, times(2)).setItems(capture())
 
   assertEquals(2, allValues.size)
   assertEquals("test", firstValue)
