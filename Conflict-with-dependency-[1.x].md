@@ -1,3 +1,5 @@
+**Note: this issue only occurs with version 1.x of Mockito-Kotlin.**
+
 Error:Conflict with dependency 'org.jetbrains.kotlin:kotlin-stdlib' in project ':app'. Resolved versions for app (x.x.x) and test app (y.y.y) differ.
 ===
 
