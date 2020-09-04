@@ -82,6 +82,8 @@ fun test() {
   val foo = mock<Foo>()
   foo.bar = "test"
   verify(foo).bar = "test"
+  // or you can use a setter argument
+  doAnswer { it.getArgument(0) }.`when`(foo).bar = any()
 }
 ```
 
