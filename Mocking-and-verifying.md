@@ -47,6 +47,13 @@ val mock = mock<MyClass> {
 }
 ```
 
+If you want to use `KStubbing<T>` on a mocked object, use the `stub` extension function:
+```
+mock.stub {
+    on { stringValue() } doReturn "test"
+}
+```
+
 ## Verifying
 Verifying behavior looks a lot like the original version:
 
