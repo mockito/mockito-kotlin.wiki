@@ -48,14 +48,14 @@ val mock = mock<MyClass> {
 ```
 
 If you want to use `KStubbing<T>` on a mocked object, use the `stub` extension function:
-```
+```kotlin
 mock.stub {
     on { stringValue() } doReturn "test"
 }
 ```
 
 If you want to stub a suspend function, use the `onBlocking` method:
-```
+```kotlin
 mock.stub {
     onBlocking { stringValue() } doReturn "test"
 }
