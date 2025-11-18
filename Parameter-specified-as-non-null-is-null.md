@@ -1,3 +1,8 @@
+## Note: As of [Mockito 5.0 release](https://github.com/mockito/mockito/releases/tag/v5.0.0), the inline mock maker is the default and the limitations here don't apply.
+
+***
+
+
 Mockito often returns `null` when calling methods like `any()`, `eq()` etcetera. Passing these instances to methods that are not properly mocked, can cause `NullPointerExceptions`:
 
 ```kotlin
