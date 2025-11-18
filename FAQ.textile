@@ -10,8 +10,7 @@ h3=. General
 
 h4. <a name="closed">Q:</a> Will this library help mocking closed (non-open) classes?
 
-*A:* Mockito-Kotlin does not really add any extra __functionality__ to Mockito. As such, you will still get exceptions when trying to mock closed classes. If possible, try to use interfaces instead. 
-Mockito provides an *incubating*, opt-in feature to enable mocking closed classes. See "Mock the unmockable":https://github.com/mockito/mockito/wiki/What's-new-in-Mockito-2#unmockable for more details.
+*A:* In Kotlin, all classes not explicitly marked with @open@ are @final@ on the JVM. As of Mockito 5.0, the inline mock maker is the default, and this supports mocking final classes. Prior to Mockito 5, add the @org.mockito:mockito-inline@ artifact to your build to enable the inline mock maker.
 
 h4. <a name="npe">Q:</a> Will this library help overcoming NullPointerExceptions with Mockito.any()?
 
