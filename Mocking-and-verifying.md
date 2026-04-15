@@ -90,7 +90,7 @@ fun test() {
   foo.bar = "test"
   verify(foo).bar = "test"
   // or you can use a setter argument
-  doAnswer { it.getArgument(0) }.`when`(foo).bar = any()
+  doAnswer { it.getArgument(0) }.whenever(foo).bar = any()
 }
 ```
 
