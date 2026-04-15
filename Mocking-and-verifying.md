@@ -54,13 +54,6 @@ mock.stub {
 }
 ```
 
-If you want to stub a suspend function, use the `onBlocking` method:
-```kotlin
-mock.stub {
-    onBlocking { stringValue() } doReturn "test"
-}
-```
-
 ## Verifying
 Verifying behavior looks a lot like the original version:
 
