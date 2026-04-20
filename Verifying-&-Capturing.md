@@ -85,7 +85,7 @@ assertEquals("test", myCaptor.firstValue)
 
 ```
 
-### InOrder
+## InOrder
 
 In Mockito-Kotlin, `inOrder` can take in a lambda for easy verification:
 
