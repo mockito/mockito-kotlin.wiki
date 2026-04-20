@@ -1,20 +1,8 @@
-h2. General FAQs
-
-* "Will this library help mocking closed (non-open) classes?":#closed
-* "Will this library help overcoming NullPointerExceptions?":#npe
-* "I get an error 'Resolved versions for app (1.1.x) and test app (1.0.x) differ'. What should I do?":#dependencyconflict
-
-***
-
 h3=. General
 
 h4. <a name="closed">Q:</a> Will this library help mocking closed (non-open) classes?
 
-*A:* In Kotlin, all classes not explicitly marked with @open@ are @final@ on the JVM. As of Mockito 5.0, the inline mock maker is the default, and this supports mocking final classes. Prior to Mockito 5, add the @org.mockito:mockito-inline@ artifact to your build to enable the inline mock maker.
-
-h4. <a name="npe">Q:</a> Will this library help overcoming NullPointerExceptions with Mockito.any()?
-
-*A:* Passing Mockito.any() to a non-nullable parameter in Kotlin fails with a NullPointerException. See [[Parameter specified as non-null is null]].
+*A:* In Kotlin, all classes not explicitly marked with @open@ are @final@ on the JVM. As of Mockito 5.0, the inline mock maker is the default, and this supports mocking final classes. If you are using a version of Mockito older than 5.0, add the @org.mockito:mockito-inline@ artifact to your build to enable the inline mock maker.
 
 h4. <a name="mockito1">Q:</a> Will this library support Mockito 1.x?
 
