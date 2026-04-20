@@ -3,6 +3,7 @@
  - [[Mocking & Stubbing ]]
  - [[Verifying & Capturing]]
  - [[Android Support]]
+ - [[Comparison to MockK]]
 
 ***
 
