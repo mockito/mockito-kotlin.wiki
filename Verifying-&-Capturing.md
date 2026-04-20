@@ -21,7 +21,7 @@ However, If you want to restrict `any` to a certain subclass, use:
 verify(myClass).doSomething(any<MySubClass>())
 ```
 
-### Properties
+## Properties
 
 You can also verify the setting of properties. For example:
 
@@ -40,7 +40,7 @@ fun test() {
 }
 ```
 
-### Argument Matchers
+## Argument Matchers
 
 The standard set of matchers are available: `any()`, `eq(T)`, etc.
 
@@ -71,7 +71,7 @@ verify(myClass).setItems(check {
 `check` accepts a function `(T) -> Unit`, and thus does not report anything back to Mockito. 
 If you want your test to fail inside a `check` invocation, you should make sure the body throws an error (like `assertThat` or `assertEquals` would do).
 
-### Argument Captors
+## Argument Captors
 
 Argument Captors can be used to capture argument values for further assertions, just like in Mockito.
 For example:
