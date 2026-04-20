@@ -1,6 +1,7 @@
 ## [[Home]]
 **Working with Mockito-Kotlin**
- - [[Mocking and verifying ]]
+ - [[Mocking & Stubbing ]]
+ - [[Verifying & Capturing]]
  - [[Parameter specified as non-null is null]]
 
 ***
