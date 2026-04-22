@@ -83,6 +83,15 @@ whenever(MyObject.foo(any())).thenReturn( /* ... */ )
 verify(MyObject).foo(any())
 ```
 
+You can also apply stubbing by passing a `KStubbing` lambda:
+```kotlin
+mockObject(MyObject) {
+    on { foo(any()) } doReturn /* ... */
+}.use {
+    /* ... */
+}
+```
+
 ### Constructor mocking
 
 Use `mockConstruction`. It returns a `MockedConstruction` handle which must be closed like other scoped mocks.
@@ -90,6 +99,16 @@ Use `mockConstruction`. It returns a `MockedConstruction` handle which must be c
 ```kotlin
 mockConstruction<MyClass>().use {
     val m = MyClass() // `m` is a mock
+}
+```
+
+You can also apply stubbing at the time of construction with a `MockedConstruction.MockInitializer` lambda:
+```kotlin
+mockConstruction<MyClass> { mock, context ->
+    println(context.arguments)
+    whenever(mock.foo()).thenReturn(42)
+}.use {
+    /* ... */
 }
 ```
 
