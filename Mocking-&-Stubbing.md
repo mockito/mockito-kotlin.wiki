@@ -77,8 +77,9 @@ lateinit var myObjectMock: MockedObject<MyObject>
 }
 ```
 
-You can verify mocked objects just like a normal mock:
+After mocking, you can stub and verify the object just like a normal mock:
 ```kotlin
+whenever(MyObject.foo(any())).thenReturn( /* ... */ )
 verify(MyObject).foo(any())
 ```
 
